@@ -286,15 +286,18 @@ If the argument `auto_safety_tagging` (see `sentor/launch/sentor.launch`)  is se
  - **name**: `/sentor/event`
  - **message type**: `std_msgs.msg.String`
  - **description**: All notifications are broadcast onto this topic, including the default notifications given when a condition is satisfied, notifications from the `log` process (always prefixed by 'CUSTOM MSG: ') and notifications specifying whether safe operation is True or False. 
- &nbsp;
+```
+```
 - **name**: `/sentor/rich_event`
 - **message type**: `sentor.msg.SentorEvent`
  - **description**:  Broadcasts the `/sentor/event` message with some additional information, including the level of the message (INFO=1, WARN=2, ERROR=4) and the nodes publishing to the topic being monitored.
-&nbsp;
+```
+```
  - **name**: `/sentor/monitors`
  - **message type**: `sentor.msg.MonitorArray`
  - **description**: Lists the safety critical conditions. For each, shows whether it is currently safe (not satisfied) or unsafe (satisfied), the name of the topic being monitored, the expression on the topic being evaluated and the tags for the condition specified in the config .
-&nbsp;
+```
+```
  - **name**: `/safe_operation`
  - **message type**: `std_msgs.msg.Bool`
  - **description**: Boolean specifying whether safe operation is True or False, publishing continuously at a default rate of 10 Hz (see argument `safety_pub_rate` in `sentor/launch/sentor.launch`). This message can be considered as the **heartbeat** of the system being monitored. 
@@ -304,11 +307,13 @@ If the argument `auto_safety_tagging` (see `sentor/launch/sentor.launch`)  is se
  - **name**: `/sentor/stop_monitor`
  - **service type**: `std_srvs.srv.Empty`
  - **description**:  Stop monitoring topics.
-&nbsp;
+```
+```
  - **name**: `/sentor/start_monitor`
  - **service type**: `std_srvs.srv.Empty`
  - **description**:  Start monitoring topics.
-&nbsp;
+```
+```
   - **name**: `/sentor/set_safety_tag`
  - **service type**: `std_srvs.srv.SetBool`
  - **description**:  Set safe operation True/False on the `/safe_operation` topic.
@@ -384,19 +389,23 @@ free_thresh: 0.196
  - **name**: `/sentor/stop_mapping`
  - **service type**: `std_srvs.srv.Empty`
  - **description**:  Stop mapping topics.
-&nbsp;
+```
+```
   - **name**: `/sentor/start_mapping`
  - **service type**: `std_srvs.srv.Empty`
  - **description**:  Start mapping topics.
- &nbsp;
+```
+```
  - **name**: `/sentor/write_maps`
  - **service type**: `std_srvs.srv.Trigger`
  - **description**:  Saves the topic map as a numpy array to a pickle (pkl) file and the config to a yaml file. Stores these in a new directory named with a unique identifier, located in `$HOME/.sentor_maps`. The topic mapping node will create `$HOME/.sentor_maps` if it does not already exist.
-&nbsp;
+```
+```
  - **name**: `/sentor/get_maps`
  - **service type**: `sentor.srv.GetTopicMaps`
  - **description**:  Returns the list of topic maps, where each item in the list yields the topic map data and the topic map config. 
-&nbsp;
+```
+```
   - **name**: `/sentor/clear_maps`
  - **service type**: `std_srvs.srv.Empty`
  - **description**:  Clears all topic map data.
