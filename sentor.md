@@ -320,7 +320,7 @@ If the argument `auto_safety_tagging` (see `sentor/launch/sentor.launch`)  is se
 
 # Topic Mapping
 
-Map statistics of arguments on topic messages according to the `parent_frame` (default = 'map') to `child_frame` (default = 'base_link') tf transform. These arguments can be found in `/sentor/launch/topic_mapping.launch`. 
+Map statistics of arguments on topic messages according to the `map_frame` (default = 'map') to `base_frame` (default = 'base_link') tf transform. These arguments can be found in `/sentor/launch/topic_mapping.launch`. 
 
 Below is an example topic map showing the average discrepancy (in meters) between the position of an autonomous mobile robot reported by GPS and the position of the robot reported by amcl (adaptive monte-carlo localisation) as it traverses an area approximately 20,000 meters squared.
 
