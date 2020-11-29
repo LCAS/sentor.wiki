@@ -181,7 +181,7 @@ The config file can also contain, for each monitored topic, an optional list of 
 
 - **condition** (*str*): can be either 'not published' or 'published'. 
 - **timeout** (*float*): optional, amount of time (in seconds) for which this condition has to be satisfied before sending the warning/executing processes. Overrides the top-level `timeout` argument for this condition.
-- **safety_critical** (*bool*): optional (default=False), tag this condition as 'safety critical' (or not). See section 'Safety critical conditions'.
+- **safety_critical** (*bool*): optional (default=False), tag this condition as 'safety critical' (or not). See section 'Safety Critical Conditions'.
 - **default_notifications** (*bool*):  optional (default=True), setting this to False will turn off the default warnings given when this condition is satisfied. Overrides the top-level `default_notifications` argument for this condition.
 - **process_indices** (*list*): optional, a list of integers, where each is an index of a process listed under `execute`.  That subset of processes will be executed in order when the condition is satisfied. If this argument is omitted then all processes listed under `execute` will be executed in order when the condition is satisfied.
 - **repeat_exec** (*bool*): optional (default=False), default behaviour is to execute processes once after the condition has been satisfied for `timeout` seconds.  They will not execute again until a change occurs (i.e. the condition becomes unsatisfied, then satisfied again). If `repeat_exec` is set to True then processes will be executed every `timeout` seconds whilst the condition is satisfied.
@@ -193,8 +193,8 @@ The config file can also contain, for each monitored topic, an optional list of 
 - **expression** (*str*): the lambda expression. This can be a standard lambda expression of the form `lambda msg: f(msg)`(where the function `f` is specified explicitly in the expression) or it can be a custom expression, which is the name of a method imported from a python file. In the latter case the name of the file and the package in which it is located *must* be specified (see the next two arguments below). If a file and package is specified, then a custom lambda is assumed. You can use the python packages `math` and `numpy` in your standard lambda expressions. 
 - **file** (*str*): required if using a custom lambda, the name of the python file (without the `.py` extension) from which the custom lambda (specified in the argument above) is imported.
 - **package** (*str*): required if using a custom lambda, the package in which the python file (specified in the argument above) is located.
-- **timeout, safety_critical, default_notifications, process_indices, repeat_exec, tags**: as for the `signal_when` condition.
 - **when_published** (*bool*): optional (default=False), setting this to True will ensure that the condition can be satisfied (for `timeout` seconds) only if the topic is currently being published. 
+- **timeout, safety_critical, default_notifications, process_indices, repeat_exec, tags**: as for the `signal_when` condition.
 
 
 ***execute***:
@@ -248,7 +248,7 @@ The config file can also contain, for each monitored topic, an optional list of 
 
 - **message** (*str*): the message that you are logging.
 - **level** (*str*): the log level (can be 'info', 'warn' or 'error').
-- **msg_args** (*list*): optional, a list of strings, where each is an argument on the topic's message. You can use the python packages `math` and `numpy` in your arguments.
+- **msg_args** (*list*): optional, a list of strings, where each is an argument on the topic's message. You can use the python packages `math` and `numpy` in your arguments. Use `{}` as in order place holders for the arguments in the message.
 
 
 ***reconf***:
@@ -272,30 +272,30 @@ The config file can also contain, for each monitored topic, an optional list of 
 - **run_args** (*list*): optional, a list of positional arguments supplied to the custom process at run-time.
 
 
-The processes `call`, `publish`, `action`, `sleep`, `shell`, `reconf` and `custom` also have an optional **verbose** argument (default=False). By default sentor will limit notifications from a process to the notification of errors only. If`verbose` is set to True then additional notifications are sent when the process has executed successfully, including the arguments used to configure the process.
+The processes `call`, `publish`, `action`, `sleep`, `shell`, `reconf` and `custom` also have an optional **verbose** argument (default=False). By default sentor will limit notifications from these processes to the notification of errors only. If`verbose` is set to True then additional notifications are sent when the process has executed successfully, including the arguments used to configure the process.
 
-## Safety critical conditions
+## Safety Critical Conditions
 
-Each condition in a topic monitor can be tagged as *safety critical*. If any safety critical condition from any topic monitor is satisfied then the boolean message from the topic `/safe_operation` (see section 'Topics') will be set to False. By default, if sentor hears that all of the safety critical conditions that it listens to are unsatisfied for `safe_operation_timeout` seconds (this argument can be found in `sentor/launch/sentor.launch`) then /safe_operation will be set to True. 
+Each condition in a topic monitor can be tagged as *safety critical*. If any safety critical condition from any topic monitor is satisfied then the boolean message from the topic `/safe_operation` (see section 'Topics') will be set to False. By default, if sentor hears that all of the safety critical conditions that it listens to are unsatisfied for `safe_operation_timeout` seconds (this argument can be found in `sentor/launch/sentor.launch`) then safe operation will be set to True. 
 
-If the argument `auto_safety_tagging` (see `sentor/launch/sentor.launch`)  is set to False then sentor will *not* set `/safe_operation` to True automatically. Instead the service `/sentor/set_safety_tag` (see section 'Services') must be called.
+If the argument `auto_safety_tagging` (see `sentor/launch/sentor.launch`)  is set to False then sentor will *not* set safe_operation to True automatically. Instead the service `/sentor/set_safety_tag` (see section 'Services') must be called.
 
 
 ## Topics
 
  - **name**: `/sentor/event`
  - **message type**: `std_msgs.msg.String`
- - **description**: All notifications are broadcast onto this topic, including the default notifications given when a condition is satisfied, notifications from the `log` process (always prefixed by 'CUSTOM MSG: ') and notifications specifying whether safe operation is True or False. 
+ - **description**: All notifications are broadcast onto this topic, including the default notifications given when a condition is satisfied, notifications from the processes (notifications from the `log` process are always prefixed by 'CUSTOM MSG: ') and notifications specifying whether safe operation is True or False. 
 ```
 ```
 - **name**: `/sentor/rich_event`
 - **message type**: `sentor.msg.SentorEvent`
- - **description**:  Broadcasts the `/sentor/event` message with some additional information, including the level of the message (INFO=1, WARN=2, ERROR=4) and the nodes publishing to the topic being monitored.
+ - **description**:  Broadcasts the `/sentor/event` message with some additional information, including the level of the message (INFO=1, WARN=2, ERROR=4) and a list of the nodes publishing to the topic being monitored.
 ```
 ```
  - **name**: `/sentor/monitors`
  - **message type**: `sentor.msg.MonitorArray`
- - **description**: Lists the safety critical conditions. For each, shows whether it is currently safe (not satisfied) or unsafe (satisfied), the name of the topic being monitored, the expression on the topic being evaluated and the tags for the condition specified in the config .
+ - **description**: Lists the safety critical conditions. For each, shows whether it is currently safe (not satisfied) or unsafe (satisfied), the name of the topic being monitored, the condition on the topic being evaluated and the tags for the condition specified in the config .
 ```
 ```
  - **name**: `/safe_operation`
@@ -356,12 +356,12 @@ The config file contains a list of dictionaries, where each dictionary sets a nu
 ```
 
 - **name** (*str*): the name of the topic.
-- **rate** (*float*): optional, throttle the topic to have this rate. Sentor performs mapping using a throttled version of the topic `/sentor/mapping/[thread_number]/[name]`. For use when mapping topics with rates too high for the topic mapping node to process properly.
+- **rate** (*float*): optional, throttle the topic to have this rate. The topic mapping node performs mapping using a throttled version of the topic `/sentor/mapping/[thread_number]/[name]`. For use when mapping topics with rates too high for the topic mapping node to process properly.
 - **arg** (*str*): the argument on the topic's message. The argument must evaluate to `float`, `int` or `bool`. If the argument evaluates to a boolean then it is converted to an integer (True=1, False=0). The python packages `math` and `numpy` can be used in the argument.
 - **stat** (*str*): the statistic computed on the argument. Can be 'mean', 'sum', 'min', 'max' and 'std' (standard deviation). 
-- **limits** (*list*): a list of four floats `[xmin, xmax, ymin, ymax]`, in units of meters, setting the limits of the topic map. 
+- **limits** (*list*): a list of four floats `[xmin, xmax, ymin, ymax]`, generally in units of meters, setting the limits of the topic map. 
 - **map** (*str*): specify the topic map limits using a metric map config file instead of setting the limits manually in the above argument. The topic map limits will be equal to the metric map limits. See section 'Metric Map'. 
-- **resolution** (*float*): the resolution of the topic map, in meters.
+- **resolution** (*float*): the resolution of the topic map, generally in meters.
 - **include** (*bool*): optional (default=True), map this topic (or not).
 
 ## Metric Map
