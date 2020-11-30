@@ -171,7 +171,7 @@ The config file can also contain, for each monitored topic, an optional list of 
 - **rate** (*float*): optional, throttle the topic to have this rate. Sentor monitors a throttled version of the topic `/sentor/monitoring/[thread_number]/[name]`. For use when monitoring topics with rates too high for sentor to process properly.
 - **signal_when** (*str* or *dict*): optional, can be a string 'not published' or a string 'published' or a dictionary containing additional optional arguments that modulate how the condition is processed (see section `signal_when`).
 - **signal_lambdas** (*list*): optional, a list of dictionaries, where each dictionary sets the lambda expression as well as a number of other optional arguments that modulate how the condition is processed. See section `signal_lambda`, which describes the arguments found in each dictionary.
-- **execute** (*list*): optional, a list of dictionaries, where each dictionary sets a process to execute if a condition is satisfied. See section `execute` below. 
+- **execute** (*list*): optional, a list of dictionaries, where each dictionary sets a process to execute if a condition is satisfied. See section `execute`. 
 - **timeout** (*float*): optional (default=0.1), amount of time (in seconds) for which any condition in this monitor has to be satisfied before sending the warning/executing processes.
 - **default_notifications** (*bool*):  optional (default=True), setting this to False will turn off the default warnings given when a condition is satisfied.
 - **include** (*bool*):  optional (default=True), include this monitor (or not).
