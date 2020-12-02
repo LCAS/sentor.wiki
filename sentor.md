@@ -248,8 +248,7 @@ The config file can also contain, for each monitored topic, an optional list of 
 
 - **message** (*str*): the message that you are logging.
 - **level** (*str*): the log level (can be 'info', 'warn' or 'error').
-- **msg_args** (*list*): optional, a list of strings, where each is an argument on the topic's message. You can use the python packages `math` and `numpy` in your arguments. Use `{}` as in order place holders for the arguments in the message.
-
+- **msg_args** (*list*): optional, a list of strings, where each is an argument on the topic's message that can be included in the logged message. Use `{}` as in order place holders for the arguments in the logged message. You can use the python packages `math` and `numpy` in your arguments. 
 
 ***reconf***:
 
