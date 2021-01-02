@@ -398,7 +398,7 @@ free_thresh: 0.196
 ```
  - **name**: `/sentor/write_maps`
  - **service type**: `std_srvs.srv.Trigger`
- - **description**:  Saves the topic map as a numpy array to a pickle (pkl) file and the config to a yaml file. Stores these in a new directory named with a unique identifier, located in `$HOME/.sentor_maps`. The topic mapping node will create `$HOME/.sentor_maps` if it does not already exist.
+ - **description**:  Saves each topic map as a numpy array to a pickle (pkl) file and its config to a yaml file. Stores these in a new directory named with a unique identifier, located in `$HOME/.sentor_maps`. The topic mapping node will create `$HOME/.sentor_maps` if it does not already exist.
 ```
 ```
  - **name**: `/sentor/get_maps`
