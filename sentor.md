@@ -31,29 +31,27 @@ The config file contains the list of topics to be monitored and the definition, 
 ```
 - **name**: is the name of the topic to monitor
 - **signal_when**: optional, can be either 'not published' or 'published'. Respectively, it will send a warning when the topic is not published or when it is.
-- **signal_lambdas**: optional, it's a list of (pythonic) lambda expressions such that when they are satisfied a warning is sent
+- **signal_lambdas**: optional, it's a list of (pythonic) lambda expressions such that when they are satisfied a warning is sent.
 - **timeout**: optional (default=0.1), amount of time (in seconds) for which any condition (`signal_when` or lambda) in this monitor has to be satisfied before sending the warning.
 
 
 ## Extended Config
 
-The config file can also contain, for each monitored topic, an optional list of processes to be executed when a condition (`signal_when` or `lambda`) is satisfied. Additionally, these conditions can be modulated by a number of arguments.
+The config file can also contain, for each monitored topic, an optional list of processes to be executed when a condition (`signal_when` or lambda) is satisfied. Additionally, these conditions can be modulated by a number of arguments.
 
 ```yaml 
 - name: "/topological_navigation/feedback"
   signal_lambdas:
   - expression: "lambda msg: msg.feedback.route == 't1-r1-c1'"
     safety_critical: True
-    default_notifications: True
     process_indices: [0,1,2,3,4,5]
     repeat_exec: False
     tags: ["navigation"]
     when_published: False
-  - expression: "CustomLambda"
-    file: "CustomLambdaExample"
-    package: "sentor"
+  - expression: CustomLambda
+    file: CustomLambdaExample
+    package: sentor
     safety_critical: False
-    default_notifications: True
     process_indices: [6,7,8,9,10,11,12,13]
     repeat_exec: False
     tags: ["navigation"]
@@ -61,7 +59,7 @@ The config file can also contain, for each monitored topic, an optional list of 
   execute:
   - log:
       message: "Navigating away from {}"
-      level: "warn"
+      level: warn
       msg_args:
       - "msg.feedback.route"
   - action:
@@ -75,12 +73,12 @@ The config file can also contain, for each monitored topic, an optional list of 
   - reconf:
       verbose: True
       params:
-      - ns: "row_detector"
-        name: "position_error_threshold"
+      - namespace: row_detector
+        name: position_error_threshold
         value: -1
   - log:
       message: "Row detection disabled"
-      level: "warn"
+      level: warn
   - shell:
       verbose: True
       cmd_args:
@@ -88,9 +86,9 @@ The config file can also contain, for each monitored topic, an optional list of 
       - "moo"
   - custom:
       verbose: True
-      name: "CustomProcess"
-      file: "CustomProcessExample"
-      package: "sentor"
+      name: CustomProcess
+      file: CustomProcessExample
+      package: sentor
       init_args: 
       - "sentor custom process says Hello World! at initialisation"
       run_args: 
@@ -98,12 +96,12 @@ The config file can also contain, for each monitored topic, an optional list of 
   - reconf:
       verbose: True
       params:
-      - ns: "row_detector"
-        name: "position_error_threshold"
-        value: 0.3
+      - namespace: row_detector
+        name: position_error_threshold
+        value: "_default"
   - log:
       message: "Row detection enabled"
-      level: "info"
+      level: info
   - call:
       verbose: True
       service_name: "/sentor/set_safety_tag"
@@ -112,7 +110,7 @@ The config file can also contain, for each monitored topic, an optional list of 
       -  "req.data = True"
   - log:
       message: "Teleporting the robot"
-      level: "info"
+      level: info
   - call:
       verbose: True
       service_name: "/gazebo/set_model_state"
@@ -127,7 +125,7 @@ The config file can also contain, for each monitored topic, an optional list of 
       duration: 3.0
   - log:
       message: "Relocalising the robot"
-      level: "info"
+      level: info
   - publish:
       verbose: True
       topic_name: "/initialpose"
@@ -138,14 +136,15 @@ The config file can also contain, for each monitored topic, an optional list of 
       -  "msg.pose.pose.position.y = -7.0"
       -  "msg.pose.pose.orientation.w = 1.0"
   timeout: 0.1
+  default_notifications: True
   include: True                  
 
 
 - name: "/gps/fix"
   signal_when:
     condition: "not published"
-    safety_critical: True
     timeout: 3.0
+    safety_critical: True
     process_indices: [0]
     tags: ["GPS", "400"]
   signal_lambdas:
@@ -157,58 +156,59 @@ The config file can also contain, for each monitored topic, an optional list of 
   execute:
   - log:
       message: "GPS data not seen for 3 seconds!"
-      level: "error"
+      level: error
   - log:
       message: "GPS status < 2 for 10 seconds. Lost corrections."
-      level: "error"
+      level: error
   default_notifications: False
   include: False 
+
 ```
 
 ***Top-level arguments***:
 
 - **name** (*str*): is the name of the topic to monitor
-- **rate** (*float*): optional, throttle the topic to have this rate. Sentor monitors a throttled version of the topic `/sentor/monitoring/[thread_number]/[name]`. For use when monitoring topics with rates too high for sentor to process properly.
-- **signal_when** (*str* or *dict*): optional, can be a string 'not published' or a string 'published' or a dictionary containing additional optional arguments that modulate how the condition is processed (see section `signal_when`).
-- **signal_lambdas** (*list*): optional, a list of dictionaries, where each dictionary sets the lambda expression as well as a number of other optional arguments that modulate how the condition is processed. See section `signal_lambda`, which describes the arguments found in each dictionary.
-- **execute** (*list*): optional, a list of dictionaries, where each dictionary sets a process to execute if a condition is satisfied. See section `execute`. 
+- **signal_when** (*str* or *dict*): optional, can be a string 'not published' or a string 'published' or a dictionary containing additional arguments that modulate how the condition is processed (see section 'signal_when').
+- **signal_lambdas** (*list*): optional, a list of dictionaries, where each dictionary sets the lambda expression as well as a number of other arguments that modulate how the condition is processed. See section 'signal lambda', which describes the arguments found in each dictionary.
 - **timeout** (*float*): optional (default=0.1), amount of time (in seconds) for which any condition in this monitor has to be satisfied before sending the warning/executing processes.
 - **default_notifications** (*bool*):  optional (default=True), setting this to False will turn off the default warnings given when a condition is satisfied.
+- **execute** (*list*): optional, a list of dictionaries, where each dictionary sets a process to execute if a condition is satisfied. See section 'execute'. 
+- **rate** (*float*): optional, throttle the topic to have this rate. Sentor monitors a throttled version `/sentor/monitoring/[thread_number]/[name]` of the topic. For use when monitoring topics with rates that are       too high for sentor to process properly.
 - **include** (*bool*):  optional (default=True), include this monitor (or not).
 
 
 ***signal_when***:
 
 - **condition** (*str*): can be either 'not published' or 'published'. 
-- **timeout** (*float*): optional, amount of time (in seconds) for which this condition has to be satisfied before sending the warning/executing processes. Overrides the top-level `timeout` argument for this condition.
-- **safety_critical** (*bool*): optional (default=False), tag this condition as 'safety critical' (or not). See section 'Safety Critical Conditions'.
-- **default_notifications** (*bool*):  optional (default=True), setting this to False will turn off the default warnings given when this condition is satisfied. Overrides the top-level `default_notifications` argument for this condition.
+- **timeout** (*float*): optional, amount of time (in seconds) for which *this* condition has to be satisfied before sending the warning/executing processes. Overrides the top-level `timeout` argument for this condition.
+- **default_notifications** (*bool*):  optional (default=True), setting this to False will turn off the default warnings given when *this* condition is satisfied. Overrides the top-level `default_notifications` argument for this condition.
+- **safety_critical** (*bool*): optional (default=False), tag this condition as safety critical (or not). See section 'Safety Critical Conditions'.
 - **process_indices** (*list*): optional, a list of integers, where each is an index of a process listed under `execute`.  That subset of processes will be executed in order when the condition is satisfied. If this argument is omitted then all processes listed under `execute` will be executed in order when the condition is satisfied.
 - **repeat_exec** (*bool*): optional (default=False), default behaviour is to execute processes once after the condition has been satisfied for `timeout` seconds.  They will not execute again until a change occurs (i.e. the condition becomes unsatisfied, then satisfied again). If `repeat_exec` is set to True then processes will be executed every `timeout` seconds whilst the condition is satisfied.
 - **tags** (*list*): optional, a list of strings, published onto the `/sentor/monitors` topic. See section 'Topics'.
 
 
-***signal_lambda***:
+***signal lambda***:
 
-- **expression** (*str*): the lambda expression. This can be a standard lambda expression of the form `lambda msg: f(msg)`(where the function `f` is specified explicitly in the expression) or it can be a custom expression, which is the name of a method imported from a python file. In the latter case the name of the file and the package in which it is located *must* be specified (see the next two arguments below). If a file and package is specified, then a custom lambda is assumed. You can use the python packages `math` and `numpy` in your standard lambda expressions. 
+- **expression** (*str*): the lambda expression. This can be a standard lambda expression of the form `lambda msg: f(msg)`(where the function `f` is specified explicitly in the expression) or it can be a custom expression, which is the name of a method (taking the topic's message as its argument) imported from a python file. In the latter case the name of the file and the package in which it is located *must* be specified (see the next two arguments below). If a file and package is specified, then a custom lambda is assumed. You can use the python packages `math` and `numpy` in your standard lambda expressions. 
 - **file** (*str*): required if using a custom lambda, the name of the python file (without the `.py` extension) from which the custom lambda (specified in the argument above) is imported.
 - **package** (*str*): required if using a custom lambda, the package in which the python file (specified in the argument above) is located.
 - **when_published** (*bool*): optional (default=False), setting this to True will ensure that the condition can be satisfied (for `timeout` seconds) only if the topic is currently being published. 
-- **timeout, safety_critical, default_notifications, process_indices, repeat_exec, tags**: as for the `signal_when` condition.
+- **timeout, default_notifications, safety_critical, process_indices, repeat_exec, tags**: as for the `signal_when` condition.
 
 
 ***execute***:
 
-- **call** (*dict*): optional, call a rosservice. See section `call`.
-- **publish** (*dict*): optional, publish to a rostopic. See section `publish`.
-- **action** (*dict*): optional, send a goal for an actionlib action. See section `action`.
-- **sleep** (*dict*): optional, put the sentor node to sleep. See section `sleep`.
-- **shell** (*dict*): optional, execute a shell command. See section `shell`.
-- **log** (*dict*):  optional, ros log a message. See section `log`.
-- **reconf** (*dict*): optional, dynamically reconfigure parameters. See section `reconf`.
+- **call** (*dict*): optional, call a rosservice. See section 'call'.
+- **publish** (*dict*): optional, publish to a rostopic. See section 'publish'.
+- **action** (*dict*): optional, send a goal for an actionlib action. See section 'action'.
+- **sleep** (*dict*): optional, sleep the thread that has executed this process. See section 'sleep'.
+- **shell** (*dict*): optional, execute a shell command. See section 'shell'.
+- **log** (*dict*):  optional, ros log a message. See section 'log'.
+- **reconf** (*dict*): optional, dynamically reconfigure parameters. See section 'reconf'.
 - **lock_acquire**: optional, apply a threading lock.
 - **lock_release**: optional, release a threading lock.
-- **custom** (*dict*): optional, execute a custom process. See section `custom`.
+- **custom** (*dict*): optional, execute a custom process. See section 'custom'.
 
 
 ***call***:
@@ -236,7 +236,7 @@ The config file can also contain, for each monitored topic, an optional list of 
 
 ***sleep***:
 
-- **duration** (*float*): sleep the sentor node for `duration` seconds.
+- **duration** (*float*): sleep the thread that has executed this process for `duration` seconds.
 
 
 ***shell***:
@@ -246,45 +246,45 @@ The config file can also contain, for each monitored topic, an optional list of 
 
 ***log***:
 
-- **message** (*str*): the message that you are logging.
-- **level** (*str*): the log level (can be 'info', 'warn' or 'error').
-- **msg_args** (*list*): optional, a list of strings, where each is an argument on the topic's message that can be included in the logged message. Use `{}` as in order place holders for the arguments in the logged message. You can use the python packages `math` and `numpy` in your arguments. 
+- **message** (*str*): the message that you are logging, which is always prefixed by 'CUSTOM MSG: '. This message is published on the topic `/sentor/event` (see section 'Topics'). 
+- **level** (*str*): the log level. Can be 'info', 'warn' or 'error'.
+- **msg_args** (*list*): optional, a list of strings, where each is an argument on the topic's message that can be included in the logged message. Each argument must be prefixed by `msg.` Use `{}` as in order place holders for the arguments in the logged message. You can use the python packages `math` and `numpy` in your arguments. 
 
 ***reconf***:
 
-- **params** (*list*): a list of dictionaries, where each sets a parameter to dynamically reconfigure. See section `param` below, which describes the arguments found in each dictionary.
+- **params** (*list*): a list of dictionaries, where each sets a parameter to dynamically reconfigure. See section 'param' below, which describes the arguments found in each dictionary.
 
 
 ***param***:
 
-- **ns** (*str*): the namespace of the parameter.
+- **namespace** (*str*): the namespace of the parameter.
 - **name** (*str*): the name of the parameter.
-- **value**: the reconfigured value of the parameter.
+- **value**: the reconfigured value of the parameter. Set to '_default' to reconfigure the parameter back to its original state.
 
 
 ***custom***:
 
-- **name** (*str*): the name of the class which is the python implementation of the custom process. An instance of the class will be created at initialisation and its `run` method will be called at run-time (i.e. when the condition is satisfied). Thus your custom process *must* include a `run` method.
+- **name** (*str*): the name of the class which is the pythonic implementation of the custom process. An instance of the class will be created at initialisation and its `run` method will be called at runtime (i.e. when the condition is satisfied). Thus your custom process *must* include a `run` method.
 - **file** (*str*): the name of the python file (without the `.py` extension) from which the custom process (specified in the argument above) is imported. 
 - **package** (*str*): the package in which the python file (specified in the argument above) is located.
 - **init_args** (*list*): optional, a list of positional arguments supplied to the custom process at initialisation.
-- **run_args** (*list*): optional, a list of positional arguments supplied to the custom process at run-time.
+- **run_args** (*list*): optional, a list of positional arguments supplied to the custom process at runtime.
 
 
-The processes `call`, `publish`, `action`, `sleep`, `shell`, `reconf` and `custom` also have an optional **verbose** argument (default=False). By default sentor will limit notifications from these processes to the notification of errors only. If`verbose` is set to True then additional notifications are sent when the process has executed successfully, including the arguments used to configure the process.
+The processes `call`, `publish`, `action`, `sleep`, `shell`, `reconf` and `custom` also have an optional **verbose** argument (default=False). By default sentor will limit notifications from these processes to the notification of errors only. If`verbose` is set to True then additional notifications are sent when the process has executed successfully, which include the arguments used to configure the process.
 
 ## Safety Critical Conditions
 
 Each condition in a topic monitor can be tagged as *safety critical*. If any safety critical condition from any topic monitor is satisfied then the boolean message from the topic `/safe_operation` (see section 'Topics') will be set to False. By default, if sentor hears that all of the safety critical conditions that it listens to are unsatisfied for `safe_operation_timeout` seconds (this argument can be found in `sentor/launch/sentor.launch`) then safe operation will be set to True. 
 
-If the argument `auto_safety_tagging` (see `sentor/launch/sentor.launch`)  is set to False then sentor will *not* set safe_operation to True automatically. Instead the service `/sentor/set_safety_tag` (see section 'Services') must be called.
+If the argument `auto_safety_tagging` (see `sentor/launch/sentor.launch`)  is set to False then sentor will *not* set safe operation to True automatically. Instead the service `/sentor/set_safety_tag` (see section 'Services') must be called.
 
 
 ## Topics
 
  - **name**: `/sentor/event`
  - **message type**: `std_msgs.msg.String`
- - **description**: All notifications are broadcast onto this topic, including the default notifications given when a condition is satisfied, notifications from processes (notifications from the `log` process are always prefixed by 'CUSTOM MSG: ') and notifications specifying whether safe operation is True or False. 
+ - **description**: All notifications are broadcast onto this topic, including the default notifications given when a condition is satisfied, notifications from processes and notifications specifying whether safe operation is True or False. 
 ```
 ```
 - **name**: `/sentor/rich_event`
@@ -319,7 +319,7 @@ If the argument `auto_safety_tagging` (see `sentor/launch/sentor.launch`)  is se
 
 # Topic Mapping
 
-Map statistics of arguments on topic messages according to the `map_frame` (default = 'map') to `base_frame` (default = 'base_link') tf transform. These arguments can be found in `/sentor/launch/topic_mapping.launch`. 
+Map statistics of arguments on topic messages according to the `map_frame` (default = 'map') to `base_frame` (default = 'base_link') tf transform. 
 
 Below is an example topic map showing the average discrepancy (in meters) between the position of an autonomous mobile robot reported by GPS and the position of the robot reported by amcl (adaptive monte-carlo localisation) as it traverses an area approximately 20,000 meters squared.
 
@@ -336,9 +336,9 @@ roslaunch sentor topic_mapping.launch config_file:=$(rospack find sentor)/config
 ## Config
 
 The config file contains a list of dictionaries, where each dictionary sets a number of arguments to configure a topic map.
+
 ```yaml
 - name: "/topic_name"
-  rate: 5.0 
   arg: "msg.data"
   stat: "mean"
   limits: [11.0, 25.0, -40.0, -8.0]
@@ -346,21 +346,22 @@ The config file contains a list of dictionaries, where each dictionary sets a nu
   include: True
 
 - name: "/topic_name"
-  rate: 5.0 
   arg: "not msg.data"
-  stat: "std"
+  stat: "stdev"
   map: "/home/user/maps/map.yaml"
   resolution: 1.5
   include: True
 ```
 
-- **name** (*str*): the name of the topic.
-- **rate** (*float*): optional, throttle the topic to have this rate. The topic mapping node performs mapping using a throttled version of the topic `/sentor/mapping/[thread_number]/[name]`. For use when mapping topics with rates too high for the topic mapping node to process properly.
+- **name** (*str*): is the name of the topic to map.
 - **arg** (*str*): the argument on the topic's message. The argument must evaluate to `float`, `int` or `bool`. If the argument evaluates to a boolean then it is converted to an integer (True=1, False=0). The python packages `math` and `numpy` can be used in the argument.
-- **stat** (*str*): the statistic computed on the argument. Can be 'mean', 'sum', 'min', 'max' and 'std' (standard deviation). 
+- **stat** (*str*): the statistic computed on the argument. Can be 'mean', 'sum', 'min', 'max' and 'stdev' (standard deviation). 
 - **limits** (*list*): a list of four floats `[xmin, xmax, ymin, ymax]`, generally in units of meters, setting the limits of the topic map. 
 - **map** (*str*): specify the topic map limits using a metric map config file instead of setting the limits manually in the above argument. The topic map limits will be equal to the metric map limits. See section 'Metric Map'. 
 - **resolution** (*float*): the resolution of the topic map, generally in meters.
+- **map_frame** (*str*): optional (default='map'), the coordinate frame of the topic map.
+- **base_frame** (*str*): optional (default='base_link'), the coordinate frame of the robot.
+- **rate** (*float*): optional, throttle the topic to have this rate. The topic mapping node performs mapping using a throttled version `/sentor/mapping/[thread_number]/[name]` of the topic. For use when mapping topics with rates that are too high for the topic mapping node to process properly.
 - **include** (*bool*): optional (default=True), map this topic (or not).
 
 ## Metric Map
@@ -381,7 +382,7 @@ free_thresh: 0.196
 
  - **name**: `/sentor/topic_maps`
  - **message type**: `sentor.msg.TopicMapArray`
- - **description**: Publishes the list of topic maps, where each item in the list yields the topic map data and the topic map config. By default this topic is not published. To publish this topic see the argument `map_pub_rate` in `/sentor/launch/topic_mapping.launch`. The max rate is 1 Hz.
+ - **description**: Publishes the list of topic maps, where each item in the list yields the topic map data and the topic map config. By default this topic is not published. To publish this topic see the argument `map_pub_rate` in `/sentor/launch/topic_mapping.launch`. The maximum rate is 1 Hz.
 
 ## Services
 
