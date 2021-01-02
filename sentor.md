@@ -354,7 +354,7 @@ The config file contains a list of dictionaries, where each dictionary sets a nu
 ```
 
 - **name** (*str*): is the name of the topic to map.
-- **arg** (*str*): the argument on the topic's message. The argument must evaluate to `float`, `int` or `bool`. If the argument evaluates to a boolean then it is converted to an integer (True=1, False=0). The python packages `math` and `numpy` can be used in the argument.
+- **arg** (*str*): the argument on the topic's message. The argument must be prefixed by `msg.` and must evaluate to `float`, `int` or `bool`. If the argument evaluates to a boolean then it is converted to an integer (True=1, False=0). The python packages `math` and `numpy` can be used in the argument.
 - **stat** (*str*): the statistic computed on the argument. Can be 'mean', 'sum', 'min', 'max' and 'stdev' (standard deviation). 
 - **limits** (*list*): a list of four floats `[xmin, xmax, ymin, ymax]`, generally in units of meters, setting the limits of the topic map. 
 - **map** (*str*): specify the topic map limits using a metric map config file instead of setting the limits manually in the above argument. The topic map limits will be equal to the metric map limits. See section 'Metric Map'. 
