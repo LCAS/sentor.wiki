@@ -9,7 +9,7 @@ Example launch command:
 ```sh
 roslaunch sentor sentor.launch config_file:=$(rospack find sentor)/config/execute.yaml
 ```
-It is possible to pass list of config files to sentor:
+It is possible to pass a list of config files to sentor:
 ```sh
 roslaunch sentor sentor.launch config_file:="['$(rospack find sentor)/config/config_1.yaml','$(rospack find sentor)/config/config_2.yaml']"
 ```
@@ -339,7 +339,7 @@ Example launch command:
 ```sh
 roslaunch sentor topic_mapping.launch config_file:=$(rospack find sentor)/config/map.yaml
 ```
-It is possible to pass list of config files to the topic mapping node:
+It is possible to pass a list of config files to the topic mapping node:
 ```sh
 roslaunch sentor topic_mapping.launch config_file:="['$(rospack find sentor)/config/map_1.yaml','$(rospack find sentor)/config/map_2.yaml']"
 ```
