@@ -9,6 +9,12 @@ Example launch command:
 ```sh
 roslaunch sentor sentor.launch config_file:=$(rospack find sentor)/config/execute.yaml
 ```
+It is possible to pass list of config files to sentor:
+```sh
+roslaunch sentor sentor.launch config_file:="['$(rospack find sentor)/config/config_1.yaml','$(rospack find sentor)/config/config_2.yaml']"
+```
+Sentor will concatenate these into a single config.
+
 
 ## Basic Config
 
@@ -272,6 +278,7 @@ The config file can also contain, for each monitored topic, an optional list of 
 
 
 The processes `call`, `publish`, `action`, `sleep`, `shell`, `reconf` and `custom` also have an optional **verbose** argument (default=False). By default sentor will limit notifications from these processes to the notification of errors only. If`verbose` is set to True then additional notifications are sent when the process has executed successfully, which include the arguments used to configure the process.
+
 
 ## Safety Critical Conditions
 
