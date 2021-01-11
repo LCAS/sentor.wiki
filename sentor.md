@@ -11,7 +11,7 @@ roslaunch sentor sentor.launch config_file:=$(rospack find sentor)/config/execut
 ```
 It is possible to pass a list of config files to sentor:
 ```sh
-roslaunch sentor sentor.launch config_file:="['$(rospack find sentor)/config/config_1.yaml','$(rospack find sentor)/config/config_2.yaml']"
+roslaunch sentor sentor.launch config_file:="$(rospack find sentor)/config/config_1.yaml,$(rospack find sentor)/config/config_2.yaml"
 ```
 Sentor will concatenate these into a single config.
 
@@ -341,7 +341,7 @@ roslaunch sentor topic_mapping.launch config_file:=$(rospack find sentor)/config
 ```
 It is possible to pass a list of config files to the topic mapping node:
 ```sh
-roslaunch sentor topic_mapping.launch config_file:="['$(rospack find sentor)/config/map_1.yaml','$(rospack find sentor)/config/map_2.yaml']"
+roslaunch sentor topic_mapping.launch config_file:="$(rospack find sentor)/config/map_1.yaml,$(rospack find sentor)/config/map_2.yaml"
 ```
 The topic mapping node will concatenate these into a single config.
 
