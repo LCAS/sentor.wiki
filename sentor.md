@@ -356,14 +356,12 @@ The config file contains a list of dictionaries, where each dictionary sets a nu
   stat: "mean"
   limits: [11.0, 25.0, -40.0, -8.0]
   resolution: 1.5
-  include: True
 
 - name: "/topic_name"
   arg: "not msg.data"
   stat: "stdev"
   map: "/home/user/maps/map.yaml"
   resolution: 1.5
-  include: True
 ```
 
 - **name** (*str*): is the name of the topic to map.
@@ -375,6 +373,7 @@ The config file contains a list of dictionaries, where each dictionary sets a nu
 - **map_frame** (*str*): optional (default='map'), the coordinate frame of the topic map.
 - **base_frame** (*str*): optional (default='base_link'), the coordinate frame of the robot.
 - **rate** (*float*): optional, throttle the topic to have this rate. The topic mapping node performs mapping using a throttled version `/sentor/mapping/[thread_number]/[name]` of the topic. For use when mapping topics with rates that are too high for the topic mapping node to process properly.
+- **N** (*int*): optional, process every *nth* message.
 - **include** (*bool*): optional (default=True), map this topic (or not).
 
 ## Metric Map
