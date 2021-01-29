@@ -180,6 +180,7 @@ The config file can also contain, for each monitored topic, an optional list of 
 - **default_notifications** (*bool*):  optional (default=True), setting this to False will turn off the default warnings given when a condition is satisfied.
 - **execute** (*list*): optional, a list of dictionaries, where each dictionary sets a process to execute if a condition is satisfied. See section 'execute'. 
 - **rate** (*float*): optional, throttle the topic to have this rate. Sentor monitors a throttled version `/sentor/monitoring/[thread_number]/[name]` of the topic. For use when monitoring topics with rates that are       too high for sentor to process properly.
+- **N** (*int*): optional, process every *nth* message.
 - **include** (*bool*):  optional (default=True), include this monitor (or not).
 
 
