@@ -202,7 +202,7 @@ The config file can also contain, for each monitored topic, an optional list of 
 - **file** (*str*): required if using a custom lambda, the name of the python file (without the `.py` extension) from which the custom lambda (specified in the argument above) is imported.
 - **package** (*str*): required if using a custom lambda, the package in which the python file (specified in the argument above) is located.
 - **when_published** (*bool*): optional (default=False), setting this to True will ensure that the condition can be satisfied (for `timeout` seconds) only if the topic is currently being published. 
-- **timeout, default_notifications, safety_critical, process_indices, repeat_exec, tags, N**: as for the `signal_when` condition.
+- **timeout, default_notifications, N, safety_critical, process_indices, repeat_exec, tags**: as for the `signal_when` condition.
 
 
 ***execute***:
