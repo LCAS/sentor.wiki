@@ -193,6 +193,7 @@ The config file can also contain, for each monitored topic, an optional list of 
 - **process_indices** (*list*): optional, a list of integers, where each is an index of a process listed under `execute`.  That subset of processes will be executed in order when the condition is satisfied. If this argument is omitted then all processes listed under `execute` will be executed in order when the condition is satisfied.
 - **repeat_exec** (*bool*): optional (default=False), default behaviour is to execute processes once after the condition has been satisfied for `timeout` seconds.  They will not execute again until a change occurs (i.e. the condition becomes unsatisfied, then satisfied again). If `repeat_exec` is set to True then processes will be executed every `timeout` seconds whilst the condition is satisfied.
 - **tags** (*list*): optional, a list of strings, published onto the `/sentor/monitors` topic. See section 'Topics'.
+- **N** (*int*): optional, process every *nth* message. Overrides the top-level `N` argument for this condition.
 
 
 ***signal lambda***:
@@ -201,7 +202,7 @@ The config file can also contain, for each monitored topic, an optional list of 
 - **file** (*str*): required if using a custom lambda, the name of the python file (without the `.py` extension) from which the custom lambda (specified in the argument above) is imported.
 - **package** (*str*): required if using a custom lambda, the package in which the python file (specified in the argument above) is located.
 - **when_published** (*bool*): optional (default=False), setting this to True will ensure that the condition can be satisfied (for `timeout` seconds) only if the topic is currently being published. 
-- **timeout, default_notifications, safety_critical, process_indices, repeat_exec, tags**: as for the `signal_when` condition.
+- **timeout, default_notifications, safety_critical, process_indices, repeat_exec, tags, N**: as for the `signal_when` condition.
 
 
 ***execute***:
