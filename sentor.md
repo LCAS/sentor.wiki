@@ -189,11 +189,11 @@ The config file can also contain, for each monitored topic, an optional list of 
 - **condition** (*str*): can be either 'not published' or 'published'. 
 - **timeout** (*float*): optional, amount of time (in seconds) for which *this* condition has to be satisfied before sending the warning/executing processes. Overrides the top-level `timeout` argument for this condition.
 - **default_notifications** (*bool*):  optional (default=True), setting this to False will turn off the default warnings given when *this* condition is satisfied. Overrides the top-level `default_notifications` argument for this condition.
+- **N** (*int*): optional, process every *nth* message. Overrides the top-level `N` argument for this condition.
 - **safety_critical** (*bool*): optional (default=False), tag this condition as safety critical (or not). See section 'Safety Critical Conditions'.
 - **process_indices** (*list*): optional, a list of integers, where each is an index of a process listed under `execute`.  That subset of processes will be executed in order when the condition is satisfied. If this argument is omitted then all processes listed under `execute` will be executed in order when the condition is satisfied.
 - **repeat_exec** (*bool*): optional (default=False), default behaviour is to execute processes once after the condition has been satisfied for `timeout` seconds.  They will not execute again until a change occurs (i.e. the condition becomes unsatisfied, then satisfied again). If `repeat_exec` is set to True then processes will be executed every `timeout` seconds whilst the condition is satisfied.
 - **tags** (*list*): optional, a list of strings, published onto the `/sentor/monitors` topic. See section 'Topics'.
-- **N** (*int*): optional, process every *nth* message. Overrides the top-level `N` argument for this condition.
 
 
 ***signal lambda***:
