@@ -90,6 +90,10 @@ The config file can also contain, for each monitored topic, an optional list of 
       cmd_args:
       - "cowsay"
       - "moo"
+  - shell:
+      verbose: True
+      shell_features: True
+      cmd_args: "cd $HOME; touch test_sentor.txt"
   - custom:
       verbose: True
       name: CustomProcess
@@ -248,8 +252,8 @@ The config file can also contain, for each monitored topic, an optional list of 
 
 
 ***shell***:
-
-- **cmd_args** (*list*): a list of strings, where each is a shell command component.
+- **shell_features** (*bool*): optional (default=False), if to activate the shell features (allowing the use of env variables and concatenation of multiple commands)
+- **cmd_args** (*list* or *string*): if *shell_features=False*: a list of strings, where each is a shell command component. If *shell_features=True*: a string with the shell command to launch.
 
 
 ***log***:
