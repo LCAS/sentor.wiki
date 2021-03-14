@@ -50,7 +50,7 @@ The config file can also contain, for each monitored topic, an optional list of 
   signal_lambdas:
   - expression: "lambda msg: msg.feedback.route == 't1-r1-c1'"
     safety_critical: True
-    process_indices: [0,1,2,3,4,5]
+    process_indices: [0,1,2,3,4,5,6]
     repeat_exec: False
     tags: ["navigation"]
     when_published: False
@@ -58,7 +58,7 @@ The config file can also contain, for each monitored topic, an optional list of 
     file: CustomLambdaExample
     package: sentor
     safety_critical: False
-    process_indices: [6,7,8,9,10,11,12,13]
+    process_indices: [7,8,9,10,11,12,13,14]
     repeat_exec: False
     tags: ["navigation"]
     when_published: False
