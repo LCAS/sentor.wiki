@@ -46,9 +46,9 @@ The config file contains the list of topics to be monitored and the definition, 
 The config file can also contain, for each monitored topic, an optional list of processes to be executed when a condition (`signal_when` or lambda) is satisfied. Additionally, these conditions can be modulated by a number of arguments.
 
 ```yaml 
-- name: "/topological_navigation/feedback"
+- name: "/current_node"
   signal_lambdas:
-  - expression: "lambda msg: msg.feedback.route == 't1-r1-c1'"
+  - expression: "lambda msg: msg.data == 't1-r1-c1'"
     safety_critical: True
     process_indices: [0,1,2,3,4,5,6]
     repeat_exec: False
@@ -307,7 +307,7 @@ If the argument `auto_safety_tagging` (see `sentor/launch/sentor.launch`)  is se
 ```
  - **name**: `/sentor/monitors`
  - **message type**: `sentor.msg.MonitorArray`
- - **description**: Lists the safety critical conditions. For each, shows whether it is currently safe (not satisfied) or unsafe (satisfied), the name of the topic being monitored, the condition on the topic being evaluated and the tags for the condition specified in the config .
+ - **description**: Lists the conditions. For each, shows whether it is currently satisfied or unsatisfied, the name of the topic being monitored, the condition on the topic being evaluated, whether the condition is safety critical or not and the tags for the condition specified in the config .
 ```
 ```
  - **name**: `/safe_operation`
