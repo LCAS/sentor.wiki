@@ -67,7 +67,7 @@ The config file can also contain, for each monitored topic, an optional list of 
       message: "Navigating away from {}"
       level: warn
       msg_args:
-      - "msg.feedback.route"
+      - "msg.data"
   - action:
       verbose: True
       namespace: "/topological_navigation"
