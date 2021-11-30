@@ -75,7 +75,7 @@ The config file can also contain, for each monitored topic, an optional list of 
       action_spec: "GotoNodeAction"
       wait: False
       goal_args:
-      -  "msg.data"
+      -  "goal.target = 't1-r1-c2'"
   - reconf:
       verbose: True
       params:
