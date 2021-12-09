@@ -195,6 +195,7 @@ The config file can also contain, for each monitored topic, an optional list of 
 - **default_notifications** (*bool*):  optional (default=True), setting this to False will turn off the default warnings given when *this* condition is satisfied. Overrides the top-level `default_notifications` argument for this condition.
 - **N** (*int*): optional, process every *nth* message for the monitoring of *this* condition. Overrides the top-level `N` argument for this condition.
 - **safety_critical** (*bool*): optional (default=False), tag this condition as safety critical (or not). See section 'Safety Critical Conditions'.
+- **autonomy_critical** (*bool*): optional (default=False), tag this condition as autonomy critical (or not). See section 'Autonomy Critical Conditions'.
 - **process_indices** (*list*): optional, a list of integers, where each is an index of a process listed under `execute`.  That subset of processes will be executed in order when the condition is satisfied. If this argument is omitted then all processes listed under `execute` will be executed in order when the condition is satisfied.
 - **repeat_exec** (*bool*): optional (default=False), default behaviour is to execute processes once after the condition has been satisfied for `timeout` seconds.  They will not execute again until a change occurs (i.e. the condition becomes unsatisfied, then satisfied again). If `repeat_exec` is set to True then processes will be executed every `timeout` seconds whilst the condition is satisfied.
 - **tags** (*list*): optional, a list of strings, published onto the `/sentor/monitors` topic. See section 'Topics'.
@@ -206,7 +207,7 @@ The config file can also contain, for each monitored topic, an optional list of 
 - **file** (*str*): required if using a custom lambda, the name of the python file (without the `.py` extension) from which the custom lambda (specified in the argument above) is imported.
 - **package** (*str*): required if using a custom lambda, the package in which the python file (specified in the argument above) is located.
 - **when_published** (*bool*): optional (default=False), setting this to True will ensure that the condition can be satisfied (for `timeout` seconds) only if the topic is currently being published. 
-- **timeout, default_notifications, N, safety_critical, process_indices, repeat_exec, tags**: as for the `signal_when` condition.
+- **timeout, default_notifications, N, safety_critical, autonomy_critical, process_indices, repeat_exec, tags**: as for the `signal_when` condition.
 
 
 ***execute***:
@@ -288,10 +289,18 @@ The processes `call`, `publish`, `action`, `sleep`, `shell`, `reconf` and `custo
 
 ## Safety Critical Conditions
 
-Each condition in a topic monitor can be tagged as *safety critical*. If any safety critical condition from any topic monitor is satisfied then the boolean message from the topic `/safe_operation` (see section 'Topics') will be set to False. By default, if sentor hears that all of the safety critical conditions that it listens to are unsatisfied for `safe_operation_timeout` seconds (this argument can be found in `sentor/launch/sentor.launch`) then safe operation will be set to True. 
+Each condition in a topic monitor can be tagged as *safety critical*. If any safety critical condition from any topic monitor is satisfied then the boolean message from the topic `/safe_operation` (see section 'Topics') will be set to False. By default, if sentor hears that all of the safety critical conditions that it listens to are unsatisfied for `safe_operation_timeout` seconds (this parameter can be found in `sentor/launch/sentor.launch`) then safe operation will be set to True. 
 
-If the argument `auto_safety_tagging` (see `sentor/launch/sentor.launch`)  is set to False then sentor will *not* set safe operation to True automatically. Instead the service `/sentor/set_safety_tag` (see section 'Services') must be called.
+If the parameter `auto_safety_tagging` (see `sentor/launch/sentor.launch`)  is set to False then sentor will *not* set safe operation to True automatically. Instead the service `/sentor/set_safety_tag` (see section 'Services') must be called.
 
+
+## Autonomy Critical Conditions
+
+Working much like safety critical conditions, if any autonomy critical condition from any topic monitor is satisfied then the boolean message from the topic  `/safe_autonomous_operation`  will be set to False. By default, if sentor hears that all of the autonomy critical conditions that it listens to are unsatisfied for  `safe_operation_timeout`  seconds then  `safe_autonomous_operation`  will be set to True.
+
+If the parameter `/sentor/independent_tags` (see `sentor/launch/sentor.launch`) is False (default) then it is possible to have safe operation without safe autonomous operation, but it is not possible to have safe autonomous operation without safe operation. If `/sentor/independent_tags` is True then each tag works independently.
+
+The parameter `/sentor/set_safety_tag` modifies the behaviour of autonomy critical conditions in the same way that it modifies the behaviour of safety critical conditions.
 
 ## Topics
 
@@ -307,13 +316,19 @@ If the argument `auto_safety_tagging` (see `sentor/launch/sentor.launch`)  is se
 ```
  - **name**: `/sentor/monitors`
  - **message type**: `sentor.msg.MonitorArray`
- - **description**: Lists the conditions. For each, shows whether it is currently satisfied or unsatisfied, the name of the topic being monitored, the condition on the topic being evaluated, whether the condition is safety critical or not and the tags for the condition specified in the config .
+ - **description**: Lists the conditions. For each, shows whether it is currently satisfied or unsatisfied, the name of the topic being monitored, the condition on the topic being evaluated, whether the condition is safety critical/autonomy critical or not and the tags for the condition specified in the config .
 ```
 ```
  - **name**: `/safe_operation`
  - **message type**: `std_msgs.msg.Bool`
- - **description**: Boolean specifying whether safe operation is True or False, publishing continuously at a default rate of 10 Hz (see argument `safety_pub_rate` in `sentor/launch/sentor.launch`). This message can be considered as the **heartbeat** of the system being monitored. 
-
+ - **description**: Boolean specifying whether safe operation is True or False, publishing continuously at a default rate of 10 Hz (see parameter `safety_pub_rate` in `sentor/launch/sentor.launch`). This message can be considered as the **heartbeat** of the system being monitored. 
+```
+```
+ - **name**: `/safe_autonomous_operation`
+ - **message type**: `std_msgs.msg.Bool`
+ - **description**: Boolean specifying whether safe autonomous operation is True or False, publishing continuously at a default rate of 10 Hz (`safety_pub_rate`). This message can be considered as the **heartbeat** of the system being monitored. 
+ 
+ 
 ## Services
 
  - **name**: `/sentor/stop_monitor`
@@ -329,6 +344,11 @@ If the argument `auto_safety_tagging` (see `sentor/launch/sentor.launch`)  is se
   - **name**: `/sentor/set_safety_tag`
  - **service type**: `std_srvs.srv.SetBool`
  - **description**:  Set safe operation True/False on the `/safe_operation` topic.
+```
+```
+  - **name**: `/sentor/set_autonomy_tag`
+ - **service type**: `std_srvs.srv.SetBool`
+ - **description**:  Set safe autonomous operation True/False on the `/safe_autonomous_operation` topic.
 
 # Topic Mapping
 
