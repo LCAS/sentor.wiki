@@ -304,7 +304,7 @@ If the parameter `auto_safety_tagging` is set to False then sentor will *not* se
 
  - **name**: `/sentor/event`
  - **message type**: `std_msgs.msg.String`
- - **description**: All notifications are broadcast onto this topic, including the default notifications given when a condition is satisfied, notifications from processes and notifications specifying whether safe operation is True or False. 
+ - **description**: All notifications are broadcast onto this topic, including the default notifications given when a condition is satisfied, notifications from processes and notifications specifying whether safe operation/safe autonomous operation is True or False. 
 ```
 ```
 - **name**: `/sentor/rich_event`
