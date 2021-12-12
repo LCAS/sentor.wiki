@@ -296,11 +296,9 @@ If the parameter `auto_safety_tagging` (see `sentor/launch/sentor.launch`)  is s
 
 ## Autonomy Critical Conditions
 
-Working much like safety critical conditions, if any autonomy critical condition from any topic monitor is satisfied then the boolean message from the topic  `/safe_autonomous_operation`  will be set to False. By default, if sentor hears that all of the autonomy critical conditions that it listens to are unsatisfied for  `safe_operation_timeout`  seconds then  `safe_autonomous_operation`  will be set to True.
+Working much like safety critical conditions, if any autonomy critical condition from any topic monitor is satisfied then the boolean message from the topic  `/safe_autonomous_operation`  will be False. If the parameter `independent_tags` (see `sentor/launch/sentor.launch`) is False (default) then sentor must hear that both autonomy critical conditions *and* safety critical conditions are unsatisfied for  `safe_operation_timeout`  seconds before safe autonomous operation is True. In this case it is possible to have safe operation without safe autonomous operation, but it is not possible to have safe autonomous operation without safe operation. If `independent_tags` is True then autonomy critical tags and safety critical tags behave independently.
 
-If the parameter `/sentor/independent_tags` (see `sentor/launch/sentor.launch`) is False (default) then it is possible to have safe operation without safe autonomous operation, but it is not possible to have safe autonomous operation without safe operation. If `/sentor/independent_tags` is True then each tag works independently.
-
-The parameter `/sentor/set_safety_tag` modifies the behaviour of autonomy critical conditions in the same way that it modifies the behaviour of safety critical conditions.
+If the parameter `auto_safety_tagging` is set to False then sentor will *not* set safe autonomous operation to True automatically. Instead the service `/sentor/set_autonomy_tag` (see section 'Services') must be called.
 
 ## Topics
 
