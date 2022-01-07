@@ -296,7 +296,7 @@ If the parameter `auto_safety_tagging` (see `sentor/launch/sentor.launch`)  is s
 
 ## Autonomy Critical Conditions
 
-Working much like safety critical conditions, if any autonomy critical condition from any topic monitor is satisfied then the boolean message from the topic  `/safe_autonomous_operation`  will be False. If the parameter `independent_tags` (see `sentor/launch/sentor.launch`) is False (default) then sentor must hear that both autonomy critical conditions *and* safety critical conditions are unsatisfied for  `safe_operation_timeout`  seconds before safe autonomous operation is True. In this case it is possible to have safe operation without safe autonomous operation, but it is not possible to have safe autonomous operation without safe operation. If `independent_tags` is True then autonomy critical tags and safety critical tags behave independently.
+Working much like safety critical conditions, if any autonomy critical condition from any topic monitor is satisfied then the boolean message from the topic  `/pause_autonomous_operation`  will be True and the topic `/sentor/event` will report that safe autonomous operation is False (i.e. the latter is the invert of the former). If the parameter `independent_tags` (see `sentor/launch/sentor.launch`) is False (default) then sentor must hear that both autonomy critical conditions *and* safety critical conditions are unsatisfied for  `safe_operation_timeout`  seconds before safe autonomous operation is True. In this case it is possible to have safe operation without safe autonomous operation, but it is not possible to have safe autonomous operation without safe operation. If `independent_tags` is True then autonomy critical tags and safety critical tags behave independently.
 
 If the parameter `auto_safety_tagging` is set to False then sentor will *not* set safe autonomous operation to True automatically. Instead the service `/sentor/set_autonomy_tag` (see section 'Services') must be called.
 
@@ -322,9 +322,9 @@ If the parameter `auto_safety_tagging` is set to False then sentor will *not* se
  - **description**: Boolean specifying whether safe operation is True or False, publishing continuously at a default rate of 10 Hz (see parameter `safety_pub_rate` in `sentor/launch/sentor.launch`). This message can be considered as the **heartbeat** of the system being monitored. 
 ```
 ```
- - **name**: `/safe_autonomous_operation`
+ - **name**: `/pause_autonomous_operation`
  - **message type**: `std_msgs.msg.Bool`
- - **description**: Boolean specifying whether safe autonomous operation is True or False, publishing continuously at a default rate of 10 Hz (`safety_pub_rate`). This message can be considered as the **heartbeat** of the system being monitored. 
+ - **description**: Boolean specifying whether pause autonomous operation is True or False, publishing continuously at a default rate of 10 Hz (`safety_pub_rate`). This message can be considered as the **heartbeat** of the system being monitored. 
  
  
 ## Services
@@ -346,7 +346,7 @@ If the parameter `auto_safety_tagging` is set to False then sentor will *not* se
 ```
   - **name**: `/sentor/set_autonomy_tag`
  - **service type**: `std_srvs.srv.SetBool`
- - **description**:  Set safe autonomous operation True/False on the `/safe_autonomous_operation` topic.
+ - **description**:  Set pause autonomous operation True/False on the `/pause_autonomous_operation` topic.
 
 # Topic Mapping
 
