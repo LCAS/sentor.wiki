@@ -1,4 +1,9 @@
-﻿# Sentor: A ROS messages monitoring node
+﻿
+<h1> <img src="https://github.com/LCAS/sentor/wiki/images/Eye-of-Horus.png"
+  width="128"
+  height="128"
+  style="float:right;">
+    Sentor: A ROS messages monitoring node
 
 Continuously monitor topic messages. Send warnings and execute other processes when certain conditions on the messages are satisfied.
 
