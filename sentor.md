@@ -1,7 +1,7 @@
 ﻿
 <h1> <img src="https://github.com/LCAS/sentor/wiki/images/Eye-of-Horus.png"
-  width="128"
-  height="128"
+  width="96"
+  height="96"
   style="float:right;">
     Sentor: A ROS messages monitoring node
 
