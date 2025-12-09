@@ -142,4 +142,49 @@ The `cmd_vel` topic will only be republished once the conditions in the config f
 ```
 In the example, the guard monitors the robot state (`/robot_state`) and mode (`/autonomous_mode`) topics from the robot state machine. Only when the `/robot_state` is `active` and  if `require_autonomous_mode=true` and `/autonomous_mode` is `true` will the `cmd_vel` be republished.
 
+# Quick Start
+Run sentor and state machine on any machine
+ - Start joystick package
+```
+ros2 launch teleop_twist_joy teleop-launch.py joy_config:='xbox'
+```
+- Launch sentor 
+```
+ros2 launch sentor sentor_launch.py
+```
+- Publish example topic, in the exmaple sentor config sentor listens to this topic at 10Hz
+```
+ros2 topic pub --rate 10 /chatter_autonomy_critical std_msgs/msg/String "{data: 'hello'}"
+```
+- Launch state machine 
+```
+ros2 run robot_state_machine robot_state_machine_sentor
+```
+- Launch joy state machine node 
+```
+ros2 run robot_state_machine joy_robot_state_machine
+```
+- Launch ardunio bridge (only on real robot with Arduinolights)
+```
+ros2 run robot_state_machine bridge_to_arduino
+```
+- Launch sentor guard
+```
+ros2 launch sentor_guard guard_example.launch.py
+```
+
+Logitech buttons
+- X button - switch to manual mode
+- Y button - switch to autonomous mode
+- LB (Left bumper) - hold for manual movement (deadman button)
+- RB (Right bumper) - enable/activate button
+
+## Topics to monitor
+Sentor:
+ - `ros2 topic echo /safety/heartbeat`
+ - `ros2 topic echo /warning/heartbeat`
+
+State Machine:
+- `ros2 topic echo /robot_state`
+- `ros2 topic echo /autonomous_mode`
 
