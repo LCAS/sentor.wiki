@@ -179,7 +179,7 @@ Logitech buttons
 - LB (Left bumper) - hold for manual movement (deadman button)
 - RB (Right bumper) - enable/activate button
 
-## Topics to monitor
+### Topics to monitor
 Sentor:
  - `ros2 topic echo /safety/heartbeat`
  - `ros2 topic echo /warning/heartbeat`
